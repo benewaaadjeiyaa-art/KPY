@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, My Love 🎉</title>
+<style>
+    body {
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: linear-gradient(to bottom, #d0f0ff, #fff);
+        color: #333;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+    header {
+        padding: 40px 20px;
+    }
+    h1 {
+        font-size: 2.5em;
+        color: #0077b6;
+        animation: bounce 1.5s infinite;
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+    p {
+        font-size: 1.2em;
+        max-width: 600px;
+        margin: auto;
+    }
+    .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin: 30px 0;
+    }
+    .gallery img {
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+    .gallery img:hover {
+        transform: scale(1.05);
+    }
+    .love-note {
+        background: #e0f7fa;
+        padding: 20px;
+        margin: 30px auto;
+        max-width: 500px;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    button {
+        background: #0077b6;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 1em;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    button:hover {
+        background: #023e8a;
+    }
+    footer {
+        margin-top: 40px;
+        padding: 20px;
+        font-size: 0.9em;
+        color: #555;
+    }
+    /* Balloons */
+    .balloon {
+        position: absolute;
+        bottom: -150px;
+        width: 50px;
+        animation: floatUp 8s linear forwards;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+    #hiddenMessage {
+        display: none;
+        opacity: 0;
+        transition: opacity 1s ease;
+        margin-top: 25px;
+    }
+    .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    pointer-events: none;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Happy Birthday, My Love 🎂💙</h1>
+    <p>August 6 will always be my favorite day, because it’s the day the world got you. Here’s a little surprise just for you.</p>
+</header>
+
+<section class="gallery">
+    <img src="photo_2026-06-16_14-47-20.jpg" alt="Fav photo of you">
+    <img src="Screenshot 2026-06-16 230321.png" alt="Laughing together">
+    <img src="photo_2026-08-05_21-58-29.jpg" alt="Candid moment">
+</section>
+
+<div class="love-note">
+    <h2>🎁 Your Birthday Surprise</h2>
+    <button onclick="revealMessage()">Click to Reveal</button>
+    <div id="hiddenMessage">
+
+         <section class="gallery">
+            <img src="ChatGPT Image Jun 16, 2026, 02_51_03 PM.png" alt="Could be us">
+        </section>
+           
+        <p>
+        You are my best friend and my greatest adventure.  
+        I’m so lucky to love you and be loved by you.  
+        Happy Birthday, baby — here’s to many more August 6ths together. 💙
+        </p> 
+
+        <section class="gallery">
+            <img src="ChatGPT Image Jul 27, 2026, 07_18_40 PM.png" alt="Could be us">
+        </section>  
+   </div>
+</div>
+
+<footer>
+    Made with ❤️ by [Benewaa] | Since [02/02/2026]
+</footer>
+
+<script>
+    function revealMessage() {
+    const message = document.getElementById("hiddenMessage");
+
+    message.style.display = "block";
+
+    setTimeout(() => {
+        message.style.opacity = "1";
+    }, 50);
+
+    createConfetti();
+}
+
+function createConfetti() {
+    const colors = [
+        "#ff4d6d",
+        "#ffd60a",
+        "#00b4d8",
+        "#90e0ef",
+        "#06d6a0",
+        "#ffffff"
+    ];
+
+    for (let i = 0; i < 150; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        const size = Math.random() * 8 + 6;
+        confetti.style.width = size + "px";
+        confetti.style.height = size + "px";
+
+        confetti.style.animationDuration =
+            (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 4000);
+    }
+}
+</script>
+</body>
+</html>
